@@ -2,7 +2,7 @@
 Written in Rust with audio playback handled by [Rodio](https://github.com/RustAudio/rodio) and UI built with [Ratatui](https://ratatui.rs/).
 ![example_img](example_img/firefly_v0-10-0.gif)
 (Showcase as of v0.10.0, using [Kitty](https://sw.kovidgoyal.net/kitty/) with Atelier Dune Dark theme.)
-## Features (v0.13.1)
+## Features (v0.16.0)
 - Play, Pause, Rewind, and Seek.
 - Persistent Playlists
 - Volume Control from 0-200%
@@ -14,6 +14,7 @@ Written in Rust with audio playback handled by [Rodio](https://github.com/RustAu
 - Skip Forward or Backward
 - Metadata Display
 - [Linux] MPRIS Support: Media control with metadata, including cover art. KDE Connect compatible.
+- [Kitty + Dolphin] File drag and drop from Dolphin to Firefly.
 
 ### Formats Supported
 - FLAC ([Symphonia](https://github.com/pdeljanov/Symphonia))
@@ -30,7 +31,6 @@ Temporary FLAC files stay on disk for reuse, which can be cleared by running `fi
 - [x] Album art display for supported terminals (v0.7.0)
 - [x] UI overhaul (v0.7.0)
 - [x] Proper MPRIS control (v0.11.0)
-- [x] ~~A special session where you can control an existing session (queue tracks, etc.).~~ [OUT OF SCOPE]
 
 ## Installation
 ### Windows and Linux
