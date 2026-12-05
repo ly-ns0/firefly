@@ -114,7 +114,7 @@ pub fn get_config_path() -> Result<PathBuf> {
 pub fn create_default_config_file(path: &Path) -> Result<()> {
     let mut file = File::create_new(path)?;
     let default_config = format!("{} = 48000", ConfigKeys::SampleRate);
-    file.write(default_config.as_bytes())?;
+    file.write_all(default_config.as_bytes())?;
 
     Ok(())
 }

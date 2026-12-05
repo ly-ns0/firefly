@@ -8,5 +8,5 @@ pub fn handle_paste_event(text: String) -> Option<Message> {
         .filter(|l| !l.is_empty())
         .map(PathBuf::from)
         .collect();
-    return Some(Message::Queue(QueueMessage::QueuePaths(pbs)));
+    Some(Message::Queue(QueueMessage::QueuePaths(pbs)))
 }

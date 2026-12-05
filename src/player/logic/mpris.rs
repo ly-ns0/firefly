@@ -372,7 +372,7 @@ pub async fn bus_name_is_used(name: &str) -> eyre::Result<bool> {
 
 pub async fn get_bus_name() -> String {
     let mut n = 0;
-    let bus_name = loop {
+    loop {
         let candidate = if n == 0 {
             BUS_NAME_BASE.to_string()
         } else {
@@ -389,7 +389,5 @@ pub async fn get_bus_name() -> String {
         }
 
         n += 1;
-    };
-
-    bus_name
+    }
 }

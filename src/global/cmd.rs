@@ -63,13 +63,10 @@ pub async fn tick(app: &mut App) -> Option<Message> {
         if app.player.sink.empty()
             && let Some(dur) = current_track.duration
             && dur.saturating_sub(app.player.sink.get_pos()) < Duration::from_secs(3)
-        {
-            if app.player.looping {
-                if let Err(e) = app.player.reload().await {
+            && app.player.looping
+                && let Err(e) = app.player.reload().await {
                     log::error!("Error looping track: {}", e);
                 }
-            }
-        }
 
         // Load the next track after current track ends.
         if app.player.sink.empty()

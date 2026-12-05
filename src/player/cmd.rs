@@ -32,9 +32,7 @@ pub async fn toggle_play(app: &mut App) -> Option<Message> {
         return None;
     }
 
-    if app.player.current.is_none() {
-        return None;
-    }
+    app.player.current.as_ref()?;
 
     if let Err(e) = app.player.toggle_play().await {
         log::error!("Error toggling play: {e}");
@@ -108,10 +106,9 @@ pub async fn rewind(duration: Option<Duration>, app: &mut App) -> Option<Message
         return None;
     }
 
-    let track_dur = if let Some(current_track) = app.player.current.as_mut() {
+    let track_dur = {
+        let current_track = app.player.current.as_mut()?;
         current_track.duration.unwrap_or(Duration::from_secs(0))
-    } else {
-        return None;
     };
 
     // Rewind duration depends on the duration of the track.
@@ -143,10 +140,9 @@ pub async fn seek(duration: Option<Duration>, app: &mut App) -> Option<Message> 
         return None;
     }
 
-    let track_dur = if let Some(current_track) = app.player.current.as_mut() {
+    let track_dur = {
+        let current_track = app.player.current.as_mut()?;
         current_track.duration.unwrap_or(Duration::from_secs(0))
-    } else {
-        return None;
     };
 
     // Seek duration depends on the duration of the track.
